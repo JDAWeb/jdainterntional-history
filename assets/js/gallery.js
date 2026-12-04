@@ -68,7 +68,11 @@
     });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) { dlg.close(); } });
     dlg.addEventListener('close', function () {
-        img.src = 'data:,';
         if (opener) { opener.focus(); }
+        /* The close event can fire after the next photo has already opened,
+           so only clear the image if the dialog is still closed. */
+        setTimeout(function () {
+            if (!dlg.open) { img.src = 'data:,'; }
+        }, 0);
     });
 }());
